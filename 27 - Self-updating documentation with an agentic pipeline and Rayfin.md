@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/raw/main/Images/27-self-updating-docs/00-demo-documentation-bookmarks.mp4">
-    <img width="900" alt="Demo: documenting bookmarks with an agentic pipeline (click to play the video)" src="Images/27-self-updating-docs/00-demo-poster.png" />
+  <a href="https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/raw/main/Images/27/00-demo-documentation-bookmarks.mp4">
+    <img width="900" alt="Demo: documenting bookmarks with an agentic pipeline (click to play the video)" src="Images/27/00-demo-poster.png" />
   </a>
   <br>
-  <sub>▶️ <a href="https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/raw/main/Images/27-self-updating-docs/00-demo-documentation-bookmarks.mp4">Watch the demo video</a> (2 min 44 s)</sub>
+  <sub>▶️ <a href="https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/raw/main/Images/27/00-demo-documentation-bookmarks.mp4">Watch the demo video</a> (2 min 44 s)</sub>
 </p>
 
 <br>
@@ -44,7 +44,7 @@ Even AI-generated documentation drifts. You can generate a beautiful set of docs
 ## The Goal: documentation that rebuilds itself on every merge
 
 <p align="center">
-  <img width="900" alt="Four layers, one compound system: PBIR + TMDL, Annotations, Claude Skills, Mintlify | FabricApps" src="Images/27-self-updating-docs/01-four-layers-system.png" />
+  <img width="900" alt="Four layers, one compound system: PBIR + TMDL, Annotations, Claude Skills, Mintlify | FabricApps" src="Images/27/01-four-layers-system.png" />
 </p>
 
 The fix is to stop treating documentation as a deliverable.
@@ -66,7 +66,7 @@ Here is the difference in practice.
 **The merge is the trigger**. Before the merge, you are writing and checking. After the merge, an automated chain carries the content all the way into a Microsoft Fabric SQL database that backs a real Rayfin web app. The whole run finishes in a couple of minutes.
 
 <p align="center">
-  <img width="900" alt="Rayfin app showing the Bookmark Interaction Summary page" src="Images/27-self-updating-docs/02-rayfin-app-bookmark-summary.png" />
+  <img width="900" alt="Rayfin app showing the Bookmark Interaction Summary page" src="Images/27/02-rayfin-app-bookmark-summary.png" />
   <br>
   <em>The end process of the described agentic workflow in this blogpost is a Rayfin app that documents bookmarks both on the technical and functional side</em>
 </p>
@@ -81,11 +81,11 @@ Here is the difference in practice.
 Technical documentation is easy to generate with the right prompt invoked and included in the right skills:
 
 <p align="center">
-  <img width="800" alt="Prompt used to generate the technical documentation of a bookmark" src="Images/27-self-updating-docs/03-technical-doc-prompt.png" />
+  <img width="800" alt="Prompt used to generate the technical documentation of a bookmark" src="Images/27/03-technical-doc-prompt.png" />
 </p>
 
 <p align="center">
-  <img width="700" alt="Generated technical documentation example for the Reset Filters bookmark" src="Images/27-self-updating-docs/04-generated-technical-doc.png" />
+  <img width="700" alt="Generated technical documentation example for the Reset Filters bookmark" src="Images/27/04-generated-technical-doc.png" />
 </p>
 
 > [!WARNING]
@@ -102,7 +102,7 @@ Even better, a prehook will block you to commit your new changes (if using AI fo
 **Now it looks like a scalable process for documentation!**
 
 <p align="center">
-  <img width="800" alt="Interview Adequacy Heuristic used by the skill to decide when an answer is good enough" src="Images/27-self-updating-docs/05-interview-adequacy-heuristic.png" />
+  <img width="800" alt="Interview Adequacy Heuristic used by the skill to decide when an answer is good enough" src="Images/27/05-interview-adequacy-heuristic.png" />
 </p>
 
 The annotation it generates, after validation, lives inside the report JSON file, so it travels with the report instead of drifting off into a separate wiki. A guided skill does the writing: it asks what the bookmark is for, when someone would use it, what should happen when clicked, and then writes two things:
@@ -113,7 +113,7 @@ The annotation it generates, after validation, lives inside the report JSON file
 Notice the direction of truth: if someone forgets the page's description, the generator pulls it from the annotation automatically. The JSON is authoritative; the Markdown page is a projection of it, not an independent document.
 
 <p align="center">
-  <img width="900" alt="Bookmark documentation stored as annotations in report.json" src="Images/27-self-updating-docs/06-report-json-annotations.png" />
+  <img width="900" alt="Bookmark documentation stored as annotations in report.json" src="Images/27/06-report-json-annotations.png" />
 </p>
 
 And two quality gates back this up.
@@ -123,11 +123,11 @@ And two quality gates back this up.
 ✅ **A cloud gate** (on GitHub) re-runs the same checks on every pull request, so nothing incomplete ever reaches the main branch.
 
 <p align="center">
-  <img width="700" alt="build_docs.py: the single source of truth for the documentation site" src="Images/27-self-updating-docs/07-build-docs-script.png" />
+  <img width="700" alt="build_docs.py: the single source of truth for the documentation site" src="Images/27/07-build-docs-script.png" />
 </p>
 
 <p align="center">
-  <img width="700" alt="Validate Documentation GitHub Action run" src="Images/27-self-updating-docs/08-validate-documentation-run.png" />
+  <img width="700" alt="Validate Documentation GitHub Action run" src="Images/27/08-validate-documentation-run.png" />
 </p>
 
 <br>
@@ -152,11 +152,11 @@ and neither accepts anything less.</em></strong></p>
 Because the pipeline extracts everything, not just the pages, the app can show far more than prose. **It captures the documentation pages, the semantic model measures, the tables and relationships, and every report visual with its accessibility metadata**. All of it lands in Fabric as structured tables.
 
 <p align="center">
-  <img width="900" alt="Two halves joined by a single merge: authoring and validation, then automated ingestion" src="Images/27-self-updating-docs/09-two-halves-pipeline.png" />
+  <img width="900" alt="Two halves joined by a single merge: authoring and validation, then automated ingestion" src="Images/27/09-two-halves-pipeline.png" />
 </p>
 
 <p align="center">
-  <img width="900" alt="Documentation tables loaded in the Fabric Lakehouse" src="Images/27-self-updating-docs/10-lakehouse-tables.png" />
+  <img width="900" alt="Documentation tables loaded in the Fabric Lakehouse" src="Images/27/10-lakehouse-tables.png" />
 </p>
 
 The app reads those tables and turns them into views:
@@ -177,7 +177,7 @@ You wrote documentation and defined a pipeline.</em></strong></p>
 <br>
 
 <p align="center">
-  <img width="900" alt="Two GitHub Actions do all the work: Validate Documentation and Sync Docs to Fabric Lakehouse" src="Images/27-self-updating-docs/11-two-github-actions.png" />
+  <img width="900" alt="Two GitHub Actions do all the work: Validate Documentation and Sync Docs to Fabric Lakehouse" src="Images/27/11-two-github-actions.png" />
 </p>
 
 *There are only two GitHub Actions doing all the work, and it helps to hold them apart.*
@@ -189,7 +189,7 @@ You wrote documentation and defined a pipeline.</em></strong></p>
 The app is what you get for free at the end of it. A repository quietly became an internal knowledge portal that updates itself.
 
 <p align="center">
-  <img width="700" alt="Sync Documentation to Fabric Lakehouse GitHub Action run" src="Images/27-self-updating-docs/12-sync-to-fabric-run.png" />
+  <img width="700" alt="Sync Documentation to Fabric Lakehouse GitHub Action run" src="Images/27/12-sync-to-fabric-run.png" />
 </p>
 
 <br>
@@ -211,7 +211,7 @@ The app is what you get for free at the end of it. A repository quietly became a
 **Lesson 6: Automated build environments have hidden gotchas.** A conditional "skip this step" switch would not read a hidden secret directly, so you copy the secret into a normal variable first. Installing the database driver kept failing because it waited for keyboard answers on a machine with no keyboard, so you add flags that say "yes, silently, trust this." Expect setup friction, and write the fixes down.
 
 <p align="center">
-  <img width="600" alt="GitHub repository secrets used by the pipeline" src="Images/27-self-updating-docs/13-repository-secrets.png" />
+  <img width="600" alt="GitHub repository secrets used by the pipeline" src="Images/27/13-repository-secrets.png" />
 </p>
 
 If you take one thing from this section, take this: **when you copy a pipeline like this, copy the fixes too, not just the happy path.**

@@ -3665,17 +3665,20 @@ This template uses the latest Deneb version (2.0.1; October 2026) and illustrate
 
 Here's the Deneb template:
 
-[920.1 - JSON - Deneb Template - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/919.1%20-%20deneb_template.sentiment_analysis.v2.0.0.json) *** FIX *** <br> 
+[920.1 - JSON - Deneb Template - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/920.1%20-%20deneb_template.period_comparison.v2.0.1.json) <br> 
+
+<br>
+
+Here's an example Power BI file using the template:
+
+[920.2 - PBIX - Deneb Example - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/920.2%20-%20Deneb%20Reusable%20Component%20-%20Period%20Comparison.pbix) <br>
 
 <br>
 
 Hers's the TMDL script:
 
-[920.2 - TMDL - Supporting Power BI Artifacts - Period Comparison](https://github.com/alexbadiu-insightsinmotion/Documentation/blob/main/Components/Deneb/920.3%20-%20BEFORE%20RELEASE%20-%20TMDL%20-%20Supporting%20Power%20BI%20Artifacts%20-%20Period%20Comparison.txt) *** FIX *** <br>
+[920.3 - TMDL - Supporting Power BI Artifacts - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/920.3%20-%20TMDL%20-%20Supporting%20Power%20BI%20Artifacts%20-%20Period%20Comparison.txt) <br>
+
 <br>
-
-Here's an example Power BI file using the template:
-
-[920.3 - PBIX - Deneb Example - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/919.2%20-%20Deneb%20Reuseable%20Components%20-%20Sentiment%20Analysis%20-%20v2.0.0.pbix) *** FIX *** <br>
 
 *- eof*

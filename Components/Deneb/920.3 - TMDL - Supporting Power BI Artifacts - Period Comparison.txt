@@ -1,0 +1,212 @@
+createOrReplace
+
+	table 'Period Granularity'
+		lineageTag: 02a0a4ed-52bc-4882-9c9a-4e8a23a83ea1
+
+		column Granularity
+			dataType: string
+			lineageTag: e5b04de3-6df1-46bc-8d4b-71e7ef0fc90d
+			summarizeBy: none
+			sourceColumn: [Value1]
+			sortByColumn: 'Granularity Id'
+
+			annotation SummarizationSetBy = Automatic
+
+		column 'Granularity Id'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: f27acb88-2435-4f3b-8d47-28c5e97ce821
+			summarizeBy: none
+			sourceColumn: [Value2]
+
+			annotation SummarizationSetBy = Automatic
+
+		partition 'Period Granularity' = calculated
+			mode: import
+			source =
+					-- disconnected table: drives which items the P1 / P2 slicers show (see relationships to Period Items 1 / 2)
+					{
+					    ( "Quarters", 1 ),
+					    ( "Months", 2 )
+					}
+
+	table 'Period Items 1'
+		lineageTag: de993a33-9ac4-4081-ad86-369602e494bc
+
+		column 'Period Label'
+			dataType: string
+			lineageTag: 41e60d88-40f3-40e2-bee7-e477ac0fa431
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Label]
+			sortByColumn: 'Period Sort'
+
+			annotation SummarizationSetBy = User
+
+		column 'Period Number'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 6fe995de-50dc-4740-b08a-c0680c234308
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Number]
+
+			annotation SummarizationSetBy = User
+
+		column 'Granularity Id'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: adf6e694-2ac8-448f-b429-5de9759b4c7b
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Granularity Id]
+
+			annotation SummarizationSetBy = User
+
+		column 'Period Sort'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 51afda01-3517-4688-9ee4-5c23e29540ac
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Sort]
+
+			annotation SummarizationSetBy = User
+
+		partition 'Period Items 1' = calculated
+			mode: import
+			source =
+					-- disconnected table: P1 slicer items (quarters and months), filtered by 'Period Granularity'[Granularity Id]
+					UNION (
+					    SELECTCOLUMNS (
+					        GENERATESERIES ( 1, 4 ),
+					        "Period Label", "Q" & [Value],
+					        "Period Number", [Value],
+					        "Granularity Id", 1,
+					        "Period Sort", [Value]
+					    ),
+					    SELECTCOLUMNS (
+					        GENERATESERIES ( 1, 12 ),
+					        "Period Label", FORMAT ( DATE ( 2000, [Value], 1 ), "mmmm", "en-US" ),
+					        "Period Number", [Value],
+					        "Granularity Id", 2,
+					        "Period Sort", 100 + [Value]
+					    )
+					)
+
+	table 'Period Items 2'
+		lineageTag: a7f6a42c-6d0b-4834-b183-a23ad53c4bed
+
+		column 'Period Label'
+			dataType: string
+			lineageTag: f3f98986-5315-4c35-a511-9281e6680483
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Label]
+			sortByColumn: 'Period Sort'
+
+			annotation SummarizationSetBy = User
+
+		column 'Period Number'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 38b9c280-d98d-413e-8fc7-67fc247dda0e
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Number]
+
+			annotation SummarizationSetBy = User
+
+		column 'Granularity Id'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 0065c95f-6471-4fa1-a5de-99ce53485453
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Granularity Id]
+
+			annotation SummarizationSetBy = User
+
+		column 'Period Sort'
+			dataType: int64
+			isHidden
+			formatString: 0
+			lineageTag: 33231b8b-1415-4725-bb74-a310a4553161
+			summarizeBy: none
+			isNameInferred
+			sourceColumn: [Period Sort]
+
+			annotation SummarizationSetBy = User
+
+		partition 'Period Items 2' = calculated
+			mode: import
+			source =
+					-- disconnected table: P2 slicer items (quarters and months), filtered by 'Period Granularity'[Granularity Id]
+					UNION (
+					    SELECTCOLUMNS (
+					        GENERATESERIES ( 1, 4 ),
+					        "Period Label", "Q" & [Value],
+					        "Period Number", [Value],
+					        "Granularity Id", 1,
+					        "Period Sort", [Value]
+					    ),
+					    SELECTCOLUMNS (
+					        GENERATESERIES ( 1, 12 ),
+					        "Period Label", FORMAT ( DATE ( 2000, [Value], 1 ), "mmmm", "en-US" ),
+					        "Period Number", [Value],
+					        "Granularity Id", 2,
+					        "Period Sort", 100 + [Value]
+					    )
+					)
+
+	relationship b759e1e5-8738-3e52-3fe2-ea9d133af661
+		fromColumn: 'Period Items 1'.'Granularity Id'
+		toColumn: 'Period Granularity'.'Granularity Id'
+
+	relationship 7cc6c0ec-68f1-bda6-e42d-54fad55b6ea3
+		fromColumn: 'Period Items 2'.'Granularity Id'
+		toColumn: 'Period Granularity'.'Granularity Id'
+
+	table 'Key Measures'
+		lineageTag: 8e16819c-4021-4798-a277-77201e362798
+
+		measure 'Selected Granularity' = COALESCE( SELECTEDVALUE( 'Period Granularity'[Granularity] ), 1 )
+			lineageTag: d798a757-2124-44cb-a46e-6261112caa97			
+
+		measure 'Selected Period 1' = COALESCE( SELECTEDVALUE( 'Period Items 1'[Period Number] ), 1 )
+			formatString: 0
+			lineageTag: e6397c15-f411-47d4-8bb9-3657c9cd8683
+
+		measure 'Selected Period 2' = COALESCE( SELECTEDVALUE( 'Period Items 2'[Period Number] ), 2 )
+			formatString: 0
+			lineageTag: a89e72e5-9503-4b1b-90ab-f6e586923778
+
+		measure 'Selected Year' = SELECTEDVALUE( Dates[Year] )
+			formatString: 0
+			lineageTag: 528d9f28-3a4e-4c5b-8894-e2fe40ae147a
+
+		measure 'Total Sales' = SUM( Sales[Sales])
+			formatString: #,0
+			lineageTag: 1b743ee5-ef11-4fcf-8fac-b8cbcda19411
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		partition 'Key Measures' = m
+			mode: import
+			source =
+					let
+					    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+					    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+					    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+					in
+					    #"Removed Columns"
+
+		annotation PBI_ResultType = Table
+
+

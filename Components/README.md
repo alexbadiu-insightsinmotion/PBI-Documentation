@@ -6,7 +6,7 @@ Here's a listing of the assets contained herein:
 
 - [220 - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/220%20-%20Period%20Comparison%20(Deneb%20Template).md)
 
-https://github.com/user-attachments/assets/9aa0cd9d-732c-4e85-96d4-66bede2c42d4
+https://github.com/user-attachments/assets/7e0316a6-1dd8-4470-9d4f-d514d54de1a6
 
 <br><br>
 

@@ -4,6 +4,12 @@ Here's a listing of the assets contained herein:
 
 ### Deneb templates:
 
+- [220 - Period Comparison](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/219%20-%20Sentiment%20Analysis%20(Deneb%20Template).md)
+
+https://github.com/user-attachments/assets/4c326af1-9fa6-49ef-9b52-9e45d2d7a6d7
+
+<br><br>
+
 - [219 - Sentiment Analysys](https://github.com/alexbadiu-insightsinmotion/PBI-Documentation/blob/main/Components/Deneb/219%20-%20Sentiment%20Analysis%20(Deneb%20Template).md)
 
 https://github.com/user-attachments/assets/4c326af1-9fa6-49ef-9b52-9e45d2d7a6d7
